@@ -1,0 +1,42 @@
+.allergy-item {
+	align-items: center;
+	background: #fff;
+	border-bottom: 1px solid #e5e7eb;
+	color: #111827;
+	display: flex;
+	justify-content: space-between;
+	padding: 0.75rem 1rem;
+
+	&:last-child {
+		border-bottom: none;
+	}
+
+	&__name {
+		font-size: 1rem;
+		font-weight: 500;
+	}
+
+	&__severity {
+		border-radius: 999px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		padding: 0.2rem 0.65rem;
+		text-transform: uppercase;
+	}
+
+	&--severity-1 &__severity {
+		background-color: #fef9c3;
+		color: #854d0e;
+	}
+
+	&--severity-2 &__severity {
+		background-color: #fed7aa;
+		color: #9a3412;
+	}
+
+	&--severity-3 &__severity {
+		background-color: #fee2e2;
+		color: #991b1b;
+	}
+}

@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
+import { AllergiesPage } from "./AllergiesPage/AllergiesPage";
 import { App } from "./App";
 import { FoodPage } from "./FoodPage/FoodPage";
 import { FoodsPage } from "./FoodsPage/FoodsPage";
@@ -10,6 +11,7 @@ const router = createBrowserRouter([
 	{
 		children: [
 			{ element: <FoodsPage />, index: true },
+			{ element: <AllergiesPage />, path: "allergies" },
 			{ element: <FoodPage />, path: "food/:foodName" },
 			{ element: <FoodsPage />, path: ":segment" },
 			{ element: <FoodPage />, path: ":segment/food/:foodName" },

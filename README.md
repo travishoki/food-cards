@@ -1,5 +1,7 @@
 # Food Cards
 
+![Food Cards](public/images/git/food-cards-thumbnail.jpg)
+
 # Run Local Build
 
 `yarn dev`

@@ -1,4 +1,5 @@
 import { AiButton } from "./AiSearch/AiButton";
+import { AllergiesButton } from "./AllergiesButton";
 import { FilterButton } from "./FilterButton";
 import { SearchButton } from "./SearchButton";
 import { SettingsButton } from "./SettingsButton";
@@ -26,6 +27,7 @@ export const ToolbarButtonRow = ({
 	sort,
 }: ToolbarButtonRowProps) => (
 	<div className="toolbar__row">
+		<AllergiesButton />
 		<FilterButton
 			hasActiveFilter={hasActiveFilter}
 			isOpen={openPanel === "filter"}

@@ -1,0 +1,32 @@
+.allergies-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin-bottom: 1rem;
+}
+
+.allergies-controls__btn {
+	background: $color-surface;
+	border: 1px solid $color-border;
+	border-radius: $radius-pill;
+	color: $color-text-white;
+	cursor: pointer;
+	flex-shrink: 0;
+	font-size: 0.95rem;
+	font-weight: 600;
+	padding: 0.45rem 0.9rem;
+	transition:
+		background 0.15s ease,
+		border-color 0.15s ease;
+	white-space: nowrap;
+
+	&:hover {
+		background: $color-surface-hover;
+		border-color: $color-border-hover;
+	}
+
+	&.is-active {
+		background: $color-active-bg;
+		border-color: $color-active-border;
+	}
+}
