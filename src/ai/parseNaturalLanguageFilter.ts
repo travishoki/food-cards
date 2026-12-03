@@ -1,11 +1,5 @@
-import Anthropic from "@anthropic-ai/sdk";
-
+import { requestAiFilter } from "./parseNaturalLanguageFilter.api";
 import {
-	ANTHROPIC_CLIENT_OPTIONS,
-	MESSAGE_OPTIONS,
-} from "./parseNaturalLanguageFilter.const";
-import {
-	getApiKey,
 	parseDifficulty,
 	parseMessageToFilterResult,
 	parseSearch,
@@ -27,9 +21,7 @@ export type AiFilterResult = {
 export const parseNaturalLanguageFilter = async (
 	query: string,
 ): Promise<AiFilterResult> => {
-	const apiKey = getApiKey();
-	const client = new Anthropic(ANTHROPIC_CLIENT_OPTIONS(apiKey));
-	const message = await client.messages.create(MESSAGE_OPTIONS(query));
+	const message = await requestAiFilter(query);
 	const parsed = parseMessageToFilterResult(message);
 
 	return {

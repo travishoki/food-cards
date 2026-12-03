@@ -3,17 +3,20 @@ import {
 	buildSortValues,
 } from "./parseNaturalLanguageFilter.helpers";
 
-import type { ClientOptions } from "@anthropic-ai/sdk";
-import type { MessageCreateParamsNonStreaming } from "@anthropic-ai/sdk/resources";
+export type AiMessageRequest = {
+	max_tokens: number;
+	messages: { content: string; role: "user" }[];
+	model: string;
+	system: string;
+};
 
-export const ANTHROPIC_CLIENT_OPTIONS = (apiKey: string): ClientOptions => ({
-	apiKey,
-	dangerouslyAllowBrowser: true,
-});
-
-export const MESSAGE_OPTIONS = (
-	query: string,
-): MessageCreateParamsNonStreaming => ({
+/**
+ * The request body the filter service sends to Anthropic. It lives here, in the
+ * client, because the system prompt is generated from the same category and
+ * sort constants the UI filters by, so the two cannot drift. The service imports
+ * this and adds the key, which never leaves the server.
+ */
+export const MESSAGE_OPTIONS = (query: string): AiMessageRequest => ({
 	max_tokens: 256,
 	messages: [{ content: query, role: "user" }],
 	model: "claude-haiku-4-5-20251001",

@@ -4,6 +4,7 @@ import { FilterButton } from "./FilterButton";
 import { SearchButton } from "./SearchButton";
 import { SettingsButton } from "./SettingsButton";
 import { SortButton } from "./SortButton";
+import { isAiSearchConfigured } from "../../ai/parseNaturalLanguageFilter.helpers";
 import {
 	SORT_DIRECTIONS,
 	SortDirection,
@@ -47,6 +48,11 @@ export const ToolbarButtonRow = ({
 			isOpen={openPanel === "settings"}
 			onToggle={() => onToggle("settings")}
 		/>
-		<AiButton isOpen={openPanel === "ai"} onToggle={() => onToggle("ai")} />
+		{isAiSearchConfigured() && (
+			<AiButton
+				isOpen={openPanel === "ai"}
+				onToggle={() => onToggle("ai")}
+			/>
+		)}
 	</div>
 );

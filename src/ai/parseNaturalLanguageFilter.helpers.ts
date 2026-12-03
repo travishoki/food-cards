@@ -60,16 +60,30 @@ export const parseTopCategory = (value: unknown): string | null => {
 	return null;
 };
 
-export const getApiKey = (): string => {
-	const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY as string | undefined;
+/**
+ * Whether a filter service is configured. The AI search is hidden when it is
+ * not, so a build with no endpoint shows no button at all rather than a control
+ * that fails the moment a visitor clicks it.
+ */
+export const isAiSearchConfigured = (): boolean =>
+	Boolean(import.meta.env.VITE_AI_API_URL);
 
-	if (!apiKey) {
+/**
+ * The URL of the filter service that holds the Anthropic key and makes the
+ * model call. It is a public URL, so it is safe to ship in the bundle, which
+ * is the whole point: a `VITE_` variable is inlined into the built JavaScript
+ * at build time, so a key in one is readable by anyone who views source.
+ */
+export const getApiEndpoint = (): string => {
+	const url = import.meta.env.VITE_AI_API_URL as string | undefined;
+
+	if (!url) {
 		throw new Error(
-			"VITE_ANTHROPIC_API_KEY is not set. Add it to your .env file.",
+			"VITE_AI_API_URL is not set. Add it to your .env file.",
 		);
 	}
 
-	return apiKey;
+	return url;
 };
 
 export const extractRawText = (

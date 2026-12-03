@@ -2,7 +2,8 @@ import {
 	buildCategoryStructure,
 	buildSortValues,
 	extractRawText,
-	getApiKey,
+	getApiEndpoint,
+	isAiSearchConfigured,
 	parseDifficulty,
 	parseMessageToFilterResult,
 	parseSearch,
@@ -24,22 +25,40 @@ describe("buildCategoryStructure", () => {
 	});
 });
 
-describe("getApiKey", () => {
+describe("isAiSearchConfigured", () => {
 	afterEach(() => {
 		vi.unstubAllEnvs();
 	});
 
-	it("returns the api key when set", () => {
-		vi.stubEnv("VITE_ANTHROPIC_API_KEY", "test-key");
+	it("is true when an endpoint is set", () => {
+		vi.stubEnv("VITE_AI_API_URL", "https://example.com/api/parse");
 
-		expect(getApiKey()).toBe("test-key");
+		expect(isAiSearchConfigured()).toBe(true);
 	});
 
-	it("throws when api key is not set", () => {
-		vi.stubEnv("VITE_ANTHROPIC_API_KEY", "");
+	it("is false when no endpoint is set", () => {
+		vi.stubEnv("VITE_AI_API_URL", "");
 
-		expect(() => getApiKey()).toThrow(
-			"VITE_ANTHROPIC_API_KEY is not set. Add it to your .env file.",
+		expect(isAiSearchConfigured()).toBe(false);
+	});
+});
+
+describe("getApiEndpoint", () => {
+	afterEach(() => {
+		vi.unstubAllEnvs();
+	});
+
+	it("returns the endpoint when set", () => {
+		vi.stubEnv("VITE_AI_API_URL", "https://example.com/api/parse");
+
+		expect(getApiEndpoint()).toBe("https://example.com/api/parse");
+	});
+
+	it("throws when the endpoint is not set", () => {
+		vi.stubEnv("VITE_AI_API_URL", "");
+
+		expect(() => getApiEndpoint()).toThrow(
+			"VITE_AI_API_URL is not set. Add it to your .env file.",
 		);
 	});
 });
